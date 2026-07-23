@@ -1,0 +1,34 @@
+GIT - Version Control System.
+
+
+Git Python:
+pip install Repo -> Repo is as class and for this this we don't create an object to access methods all the methods are class attributes for Repo.
+
+- TO clone the reposirtury: Repo.clone_from(...)
+    1. this clones repo
+    2. creates loack .git directory/folder and working tree
+    3. return repo object representing the newly cloned repository
+
+
+
+
+// from urllib.parse import urlparse
+// result = urlparse(url)
+           URL Object
+         ┌─────────────┐
+scheme ->│ https       │
+netloc ->│ github.com  │
+path   ->│ /facebook/react │
+query  ->│             │
+fragment->│            │
+         └─────────────┘
+
+input -> clone 
+url input (@app.post("/clone_repo")) -> RepositoryService.clone() -> path -> clone -> return message
+
+
+Nitya:
+HTTPException
+Why we won't use HTTPException inside the service layer
+FastAPI's @app.exception_handler(...)
+HTTP status codes (200, 201, 400, 404, 409, 500) and when to use each
