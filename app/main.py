@@ -13,7 +13,10 @@ def home():
 @app.post("/clone_repo")
 def clone_repo(request: RepositoryRequest):
     try:
-        result = RepositoryService.clone(request.url)
-        return result
+        repo_path = RepositoryService.clone(request.url)
+        files = RepositoryService.get_source_files(repo_path)
+        for file in files:
+            print(file)
+        return repo_path
     except RepositoryAlreadyExistsError as e:
         return {"message": str(e)}
