@@ -53,6 +53,16 @@ class RepositoryService:
         RepositoryService.traverse(path, files)
         return files
 
+    @staticmethod
+    def read_file(files: list[Path]):
+        documents = []
+        for file in files:
+            content = file.read_text(encoding="utf-8", errors="ignore")
+            documents.append({
+                "path": file, 
+                "content": content
+            })
+        return documents
         
 
 
