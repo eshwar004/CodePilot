@@ -3,7 +3,7 @@ from git import Repo
 from pathlib import Path
 from app.exception import RepositoryAlreadyExistsError
 from app.core.constants import IGNORED_DIRECTORIES, ALLOWED_EXTENSIONS, SPECIAL_FILES
-
+from app.models.document import Document
 
 class RepositoryService:
 
@@ -35,7 +35,7 @@ class RepositoryService:
             raise e
     
     @staticmethod
-    def traverse(path: Path, files: list[Path]):
+    def traverse(path: Path, files: list[Path]) -> None:
 
         if(path.is_dir() and path.name in IGNORED_DIRECTORIES):
             return
@@ -48,20 +48,22 @@ class RepositoryService:
         for child in path.iterdir():
             RepositoryService.traverse(child, files)
     @staticmethod 
-    def get_source_files(path: Path):
+    def get_source_files(path: Path) -> list[Path]:
         files=[]
         RepositoryService.traverse(path, files)
         return files
 
     @staticmethod
-    def read_file(files: list[Path]):
+    def read_file(files: list[Path])-> list[Document]:
         documents = []
         for file in files:
             content = file.read_text(encoding="utf-8", errors="ignore")
-            documents.append({
-                "path": file, 
-                "content": content
-            })
+            documents.append(
+            Document(
+                path=file,
+                content=content,
+            )
+        )
         return documents
         
 
