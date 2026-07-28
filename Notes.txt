@@ -32,3 +32,90 @@ HTTPException
 Why we won't use HTTPException inside the service layer
 FastAPI's @app.exception_handler(...)
 HTTP status codes (200, 201, 400, 404, 409, 500) and when to use each
+
+
+#####################################################
+
+GitHub URL
+      │
+      ▼
+Clone Repository                    ✅ Phase 3
+      │
+      ▼
+Read Files                          ✅ Phase 3
+      │
+      ▼
+Documents
+(path + content)
+      │
+      ▼
+────────────────────────────────────────────
+          Phase 4A: Code Parsing
+────────────────────────────────────────────
+      │
+      ▼
+Language Detection
+      │
+      ▼
+Tree-sitter Parser
+      │
+      ▼
+Concrete Syntax Tree (CST)
+      │
+      ▼
+Tree Traversal (DFS)
+      │
+      ▼
+Extract Functions
+Extract Classes
+Extract Imports
+Extract Comments
+Extract Metadata
+      │
+      ▼
+Enriched Document
+      │
+      ▼
+────────────────────────────────────────────
+       Phase 4B: Semantic Chunking
+────────────────────────────────────────────
+      │
+      ▼
+Identify Semantic Boundaries
+      │
+      ▼
+Generate Chunks
+(Function/Class/Module)
+      │
+      ▼
+Attach Metadata
+      │
+      ▼
+Chunk Objects
+      │
+      ▼
+Ready for Embeddings (Phase 5)
+
+
+#####################################################
+
+
+---- Phase 4 -----
+Document -> Parser -> Structured Code -> Chunk Generator
+
+Document -> Detect -> "Language" ->  Load Grammar -> Create Parser -> "Parse" Source Code -> "Tree" -> "Root Node"
+
+
+File Management
+RepositoryService -> Documents -> ParserService -> Parsed Documents -> ChunkService -> Chunks -> EmbeddingService -> VectorDBService
+
+
+Document -> Document + language -> Document + tree -> Document + functions -> Document + chunks
+
+Import Resolution
+
+////////////
+pip install tree-sitter
+pip install tree-sitter-python
+
+////////////
