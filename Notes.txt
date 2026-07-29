@@ -119,3 +119,48 @@ pip install tree-sitter
 pip install tree-sitter-python
 
 ////////////
+
+
+
+PHASE 4B
+
+Repository
+      │
+      ▼
+Documents
+      │
+      ▼
+ParserService
+      │
+      ▼
+Functions
+Classes
+Imports
+      │
+      ▼
+SemanticChunkingService
+      │
+      ▼
+Chunk
+├── content
+├── file_path
+├── function_name
+├── class_name (optional)
+├── start_byte
+└── end_byte
+
+
+list[Document] -> SemanticChunkingService -> list[Chunk]
+
+
+
+///////////////////////////////
+
+    RepositoryService: Repository → Documents
+    ParserService: Documents → Structured Documents
+    ChunkingService: Structured Documents → Chunks
+    EmbeddingService: Chunks → Vectors
+    Retriever: Query → Relevant Chunks
+    LLM: Relevant Chunks → Final Answer
+
+///////////////////////////////

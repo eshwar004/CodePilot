@@ -1,12 +1,23 @@
 from pydantic import BaseModel, Field
 from pathlib import Path
 
+class Chunk(BaseModel):
+    id: str
+    code: str
+    file_path: Path
+    function_name: str 
+    class_name: str | None = None
+    start_byte: int 
+    end_byte: int
+
+
 class RepositoryRequest(BaseModel):
     url: str 
 
 
 class Function(BaseModel):
     name: str
+    class_name: str | None = None
     start_byte: int
     end_byte: int
 class Class(BaseModel):

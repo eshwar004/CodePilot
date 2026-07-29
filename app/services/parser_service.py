@@ -14,21 +14,11 @@ class ParserService:
             ".py": python_parser,
         }
 
-    def parse_document(self, document:Document) -> Document:
-        parser = self.parsers.get(document.path.suffix)
-        if parser is None:
-            return document
-        
-        tree = parser.parse(document.content.encode("utf-8"))
-        self.traverse(tree.root_node, document)
-        return document
-
-
-    def traverse(self, node, document, depth=0):
+    def traverse(self, node, document,current_class: str | None = None, depth=0):
         # print("  " * depth + node.type)
-
+        child_class = current_class
         if node.type == 'function_definition':
-            function = self.extract_function(node, document)
+            function = self.extract_function(node, child_class)
             if function:
                 document.functions.append(function)
         
@@ -36,31 +26,33 @@ class ParserService:
             cls = self.extract_class(node, document)
             if cls:
                 document.classes.append(cls)
+                child_class = cls.name
+
         elif node.type == "import_statement":
             imp = self.extract_import(node)
-
             if imp:
                 document.imports.append(imp)
+
         elif node.type == "import_from_statement":
             imp = self.extract_from_import(node)
-
             if imp:
                 document.imports.append(imp)
 
         for child in node.children:
-            self.traverse(child, document, depth+1)
+            self.traverse(child, document,child_class, depth+1)
     
-    def extract_function(self, node, document:Document) -> Optional[Function]:
+    def extract_function(self, node, class_name: str | None) -> Optional[Function]:
         name_node= node.child_by_field_name('name')
         if name_node is None:
             return None
 
         return Function(
             name= name_node.text.decode('utf-8'),
+            class_name = class_name,
             start_byte= node.start_byte,
             end_byte= node.end_byte
         )
-    def extract_class(self, node, document:Document) -> Optional[Class]:
+    def extract_class(self, node) -> Optional[Class]:
         name_node = node.child_by_field_name('name')
         if name_node is None:
             return None
@@ -92,3 +84,11 @@ class ParserService:
             module=dotted_names[0].text.decode("utf-8")
         )
     
+    def parse_document(self, document:Document) -> Document:
+        parser = self.parsers.get(document.path.suffix)
+        if parser is None:
+            return document
+        
+        tree = parser.parse(document.content.encode("utf-8"))
+        self.traverse(tree.root_node, document, current_class=None)
+        return document

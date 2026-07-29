@@ -4,6 +4,7 @@ from app.services.repository_service import RepositoryService
 from git import Repo
 from app.exception import RepositoryAlreadyExistsError
 from app.services.parser_service import ParserService
+from app.services.semantic_chunking_service import SemanticChunkingService
 
 app = FastAPI()
 
@@ -44,6 +45,15 @@ def clone_repo(request: RepositoryRequest):
             #     print(f"  • {imp.module}")
 
             # print()
+        
+        chunking_service = SemanticChunkingService()
+        chunks = chunking_service.create_chunks(documents)
+        for chunk in chunks:
+            print("=" * 80)
+            print(chunk.function_name)
+            print(chunk.class_name)
+            print(chunk.file_path)
+            print(chunk.code)
 
         return repo_path
     except RepositoryAlreadyExistsError as e:
