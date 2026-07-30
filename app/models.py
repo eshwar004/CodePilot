@@ -10,10 +10,12 @@ class Chunk(BaseModel):
     start_byte: int 
     end_byte: int
 
+class EmbeddedChunk(BaseModel):
+    chunk: Chunk 
+    embedding: list[float]
 
 class RepositoryRequest(BaseModel):
     url: str 
-
 
 class Function(BaseModel):
     name: str

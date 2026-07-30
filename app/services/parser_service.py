@@ -23,7 +23,7 @@ class ParserService:
                 document.functions.append(function)
         
         elif node.type == 'class_definition':
-            cls = self.extract_class(node, document)
+            cls = self.extract_class(node)
             if cls:
                 document.classes.append(cls)
                 child_class = cls.name

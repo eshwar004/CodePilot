@@ -164,3 +164,68 @@ list[Document] -> SemanticChunkingService -> list[Chunk]
     LLM: Relevant Chunks → Final Answer
 
 ///////////////////////////////
+
+
+
+
+
+################### PHASE 5 ###################
+
+Chunks -> EmbeddingService -> Embedded Chunks
+
+Embedding : An embedding is a numerical representation of data where semantic similarity 
+            is reflected by geometric closeness in a high-dimensional space.
+            Answers: "Where should this piece of text be placed in semantic space?"
+            Embedding only generates vectors
+
+Vector:(An embedding is a vector)
+Cosine Similarity: Cosine similarity ignores the scale(length) and focuses on the 
+                   orientation(angle) of the vector.
+                   It only compares vectors
+                   Uses Approximate Nearest Neighbor (ANN) indexes such as HNSW to avoid scanning every vector
+
+Embedding Models:
+      - text-embedding-3-small
+      - text-embedding-3-large
+      - Jina Embeddings v4 (for multilingual retrieval.)
+      - Qwen3-Embedding (performs well on code and text retrieval.)
+      - BGE-M3 (supports multilingual retrieval and hybrid search.)
+      - Nomic Embed Text (hat's easy to run locally.)
+
+
+User Query -> Embedding Model -> Query Vector -> Cosine Similarity -> Every Stored Vector -> Similarity Scores -> Top-K Most Similar Chunks
+
+GitHub URL -> RepositoryService -> Documents -> ParserService -> Structured Documents -> SemanticChunkingService -> Chunks -> EmbeddingService -> EmbeddedChunks
+
+Chunks -> Extract Code -> Split into Batches -> Gemini API -> Receive Vectors -> Create EmbeddedChunks -> Return
+
+
+
+transient failures: Temporary network issue, API timeout, Rate limiting, Server overload
+Exponential Backoff: waiting for certain time before retrying.
+
+
+Embed(chunks) -> Split into batches -> For each batch -> Retry up to 3 times -> Receive embeddings -> Create EmbeddedChunks -> Return
+
+################### ********* ################### 
+
+
+
+####### Google Embedding Integration #######
+
+1.Installing the SDK.
+      pip install google-genai
+      pip install python-dotenv
+2.Initializing the Gemini client in __init__.
+      Load environment variables.
+      Read the API key.
+      Validate that the key exists.
+      Create the Gemini client.
+      Set configuration like batch_size.
+            pip install google-genai python-dotenv
+3.Understanding the embedding API.
+
+4.Implementing _embed_batch().
+5.Testing the service with a real repository.
+
+####### ****** ********* *********** #######
