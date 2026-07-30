@@ -229,3 +229,73 @@ Embed(chunks) -> Split into batches -> For each batch -> Retry up to 3 times -> 
 5.Testing the service with a real repository.
 
 ####### ****** ********* *********** #######
+
+
+
+
+
+################### PHASE 6 ###################
+Persist repositories, chunks, and embeddings in a database so they can be searched efficiently.
+
+EmbeddedChunks -> DatabaseService -> PostgreSQL -> pgvector
+
+Module 1
+Why PostgreSQL? -> 
+
+↓
+
+Module 2
+Database schema -> 
+
+↓
+
+Module 3
+SQLModel -> 
+
+↓
+
+Module 4
+Relationships -> 
+
+↓
+
+Module 5
+DatabaseService -> 
+
+↓
+
+Module 6
+Insert repositories -> 
+
+↓
+
+Module 7
+Insert chunks -> 
+
+↓
+
+Module 8
+Transactions -> 
+
+↓
+
+Module 9
+pgvector -> 
+
+↓
+
+Module 10
+Vector indexes -> 
+
+↓
+
+Module 11
+Repository lifecycle
+(status, timestamps, re-indexing) -> 
+
+↓
+
+Module 12
+Retrieve stored data -> 
+
+################### ******* ###################

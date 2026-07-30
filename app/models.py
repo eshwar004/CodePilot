@@ -11,8 +11,12 @@ class Chunk(BaseModel):
     end_byte: int
 
 class EmbeddedChunk(BaseModel):
-    chunk: Chunk 
+    chunk: Chunk
     embedding: list[float]
+
+    embedding_model: str
+    embedding_dimension: int
+    
 
 class RepositoryRequest(BaseModel):
     url: str 

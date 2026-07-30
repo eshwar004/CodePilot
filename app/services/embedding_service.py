@@ -1,19 +1,23 @@
 import os
+import logging
 from app.models import Chunk, EmbeddedChunk
 from dotenv import load_dotenv
 from google import genai
 from openai import OpenAI
 
+logger = logging.getLogger(__name__)
+
 class EmbeddingService:
-    def __init__(self):
+    def __init__(self, batch_size: int = 100):
         load_dotenv()
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
             raise ValueError(
-                "OPEN_API_KEY environment variable is not set."
+                "OPENAI_API_KEY environment variable is not set."
             )
         self.client = OpenAI(api_key=api_key)
-        self.batch_size = 100
+        self.batch_size = batch_size
+        self.embedding_model = "text-embedding-3-small"
 
     def _batch_chunks(self, chunks: list[Chunk]) -> list[list[Chunk]]:
         batches: list[list[Chunk]] = []
@@ -29,10 +33,10 @@ class EmbeddingService:
         for chunk in batch:
             texts.append(chunk.code)
         
-        print(f"Batch size: {len(batch)}")
+        logger.info(f"Embedding batch of {len(batch)} chunks")
         
         response = self.client.embeddings.create(
-            model="text-embedding-3-small",
+            model=self.embedding_model,
             input=texts,
         )
 
@@ -51,10 +55,12 @@ class EmbeddingService:
     def _create_embedded_chunks(self, chunks: list[Chunk], embeddings: list[list[float]]) -> list[EmbeddedChunk]:
         embedded_chunks: list[EmbeddedChunk] = []
 
-        for chunk, embeddings in zip(chunks, embeddings):
+        for chunk, embedding in zip(chunks, embeddings):
             embedded_chunk = EmbeddedChunk(
                 chunk=chunk,
-                embedding=embeddings
+                embedding=embedding,
+                embedding_model=self.embedding_model,
+                embedding_dimension=len(embedding),
             )
             embedded_chunks.append(embedded_chunk)
         return embedded_chunks
