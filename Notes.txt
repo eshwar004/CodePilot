@@ -239,63 +239,25 @@ Persist repositories, chunks, and embeddings in a database so they can be search
 
 EmbeddedChunks -> DatabaseService -> PostgreSQL -> pgvector
 
-Module 1
-Why PostgreSQL? -> 
 
-↓
+DATABSE DESIGN
 
-Module 2
-Database schema -> 
+Schema 
 
-↓
+Repository       |       Document         |       Chunk           |        Embedding
+---------------------------------------------------------------------------------------------------
+id               |       id               |       id              |        id
+name             |       repository_id    |       document_id     |        chunk_id
+github_url       |       path             |       code            |        vector
+status           |                        |       function_name   |        embedding_model
+created_at       |                        |       class_name      |        embedding_dimension
+updated_at       |                        |       start_line      |
+                 |                        |       end_line        |
 
-Module 3
-SQLModel -> 
 
-↓
 
-Module 4
-Relationships -> 
+Conceptual Schema -> SQL Data Types -> Primary Keys & Foreign Keys -> Indexes -> SQLAlchemy ORM -> Alembic Migrations -> DatabaseService
 
-↓
-
-Module 5
-DatabaseService -> 
-
-↓
-
-Module 6
-Insert repositories -> 
-
-↓
-
-Module 7
-Insert chunks -> 
-
-↓
-
-Module 8
-Transactions -> 
-
-↓
-
-Module 9
-pgvector -> 
-
-↓
-
-Module 10
-Vector indexes -> 
-
-↓
-
-Module 11
-Repository lifecycle
-(status, timestamps, re-indexing) -> 
-
-↓
-
-Module 12
-Retrieve stored data -> 
+SQLAlchemy ORM
 
 ################### ******* ###################
