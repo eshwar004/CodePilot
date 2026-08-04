@@ -260,4 +260,13 @@ Conceptual Schema -> SQL Data Types -> Primary Keys & Foreign Keys -> Indexes ->
 
 SQLAlchemy ORM
 
+relationship()
+back_populates/connected_to --> relationship synchronization.
+session.add() -> Track this object. I might save it.
+session.commit() -> Everything I'm tracking should now be permanently stored in PostgreSQL.
+Cascade
+Dirty Checking/ Change Tracking: 
+
+FastAPI -> Engine -> PostgreSQL   (Engine is responsile for talking with PostgreSQL)
+
 ################### ******* ###################
