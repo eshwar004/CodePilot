@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings
 from pathlib import Path
 
 class Chunk(BaseModel):

@@ -1,7 +1,7 @@
 from tree_sitter import Parser, Language
 import tree_sitter_python as tspython
 
-from app.models import Function, Document, Import, Class
+from Git.app.schemas import Function, Document, Import, Class
 from typing import Optional
 
 class ParserService:
