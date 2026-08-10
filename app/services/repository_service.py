@@ -3,7 +3,7 @@ from git import Repo
 from pathlib import Path
 from app.exception import RepositoryAlreadyExistsError
 from app.core.constants import IGNORED_DIRECTORIES, ALLOWED_EXTENSIONS, SPECIAL_FILES
-from app.models import Function, Document, Import, Class
+from Git.app.schemas import Function, Document, Import, Class
 
 class RepositoryService:
 

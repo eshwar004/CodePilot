@@ -1,6 +1,6 @@
 import os
 import logging
-from app.models import Chunk, EmbeddedChunk
+from Git.app.schemas import Chunk, EmbeddedChunk
 from dotenv import load_dotenv
 from google import genai
 from openai import OpenAI

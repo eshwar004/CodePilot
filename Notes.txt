@@ -269,4 +269,63 @@ Dirty Checking/ Change Tracking:
 
 FastAPI -> Engine -> PostgreSQL   (Engine is responsile for talking with PostgreSQL)
 
+settings, engine, session
+
+Create Session -> Insert Repository -> Insert Documents -> Insert Chunks -> Insert Embeddings -> Commit -> Close Session
+Create Session -> Query Embeddings -> Return Results -> Close Session
+
+
+engine.py 
+Read DATABASE_URL -> Validate DATABASE_URL -> Create Engine -> Export Engine
+
+
+Architecture
+                    GitHub URL
+                         │
+                         ▼
+                RepositoryService
+                         │
+                         ▼
+                Document (Schema)
+                         │
+                         ▼
+                  ParserService
+                         │
+                         ▼
+                 Chunk (Schema)
+                         │
+                         ▼
+             SemanticChunkingService
+                         │
+                         ▼
+             EmbeddedChunk (Schema)
+                         │
+                         ▼
+                 DatabaseService
+                         │
+         ┌───────────────┼────────────────┐
+         ▼               ▼                ▼
+ RepositoryORM     DocumentORM      ChunkORM
+                                          │
+                                          ▼
+                                   EmbeddingORM
+                                          │
+                                          ▼
+                                     PostgreSQL
+
+Connection Pooling:
+      Python
+      │
+      ▼
+      Engine
+      │
+      ▼
+      Connection Pool
+      │
+      ┌──┴──┐
+      ▼     ▼
+      Conn1 Conn2 ...
+      │
+      ▼
+      PostgreSQL
 ################### ******* ###################

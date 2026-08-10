@@ -1,5 +1,25 @@
 pip freeze > requirements.txt
-
+pip install pydantic-settings
 python -m venv .venv
 source .venv/bin/activate  
 pip install -r requirements.txt
+
+
+brew --version
+brew install postgresql@16
+brew services start postgresql@16
+psql --version
+brew install pgvector
+
+
+psql -d postgres
+CREATE DATABASE codepilot;
+\c codepilot
+
+
+pip install pydantic-settings
+
+
+
+prompt:
+    psql -d postgres;  
