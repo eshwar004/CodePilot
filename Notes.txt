@@ -328,4 +328,186 @@ Connection Pooling:
       │
       ▼
       PostgreSQL
+
+Base
+ ↓
+provides SQLAlchemy ORM foundation
+ ↓
+SQLAlchemy can inspect subclasses
+ ↓
+subclasses describe database tables
+
+
+                 DeclarativeBase
+                       │
+                       ▼
+                      Base
+                       │
+          ┌────────────┼────────────┐
+          ▼            ▼            ▼
+     Repository     Document      Chunk
+                                      │
+                                      ▼
+                                  Embedding
+
+
+┌─────────────────┐
+│   repositories  │
+├─────────────────┤
+│ id PK           │
+│ name            │
+│ git_url UNIQUE  │
+│ created_at      │
+└────────┬────────┘
+         │ 1:N
+         ▼
+┌─────────────────┐
+│    documents    │
+├─────────────────┤
+│ id PK           │
+│ repository_id FK│
+│ path            │
+│ content         │
+│ created_at      │
+└──────┬──────────┘
+       │
+       ├──────────────┐
+       │              │
+       ▼              ▼
+┌─────────────┐   ┌─────────────┐
+│   classes   │   │   imports   │
+├─────────────┤   ├─────────────┤
+│ id PK       │   │ id PK       │
+│ document_id │   │ document_id │
+│ name        │   │ module      │
+│ start_byte  │   │ symbol      │
+│ end_byte    │   └─────────────┘
+└──────┬──────┘
+       │ 1:N
+       ▼
+┌─────────────────┐
+│    functions    │
+├─────────────────┤
+│ id PK           │
+│ document_id FK  │
+│ class_id FK     │
+│ name            │
+│ start_byte      │
+│ end_byte        │
+└─────────────────┘
+
+documents
+    │
+    │ 1:N
+    ▼
+┌─────────────────┐
+│     chunks      │
+├─────────────────┤
+│ id PK           │
+│ document_id FK  │
+│ ...             │
+└────────┬────────┘
+         │ 1:1
+         ▼
+┌─────────────────┐
+│   embeddings    │
+├─────────────────┤
+│ id PK           │
+│ chunk_id FK     │
+│ vector          │
+│ model            │
+│ dimension        │
+└─────────────────┘
+
+
+foreign key 
+                  PostgreSQL
+                      │
+             Foreign Key
+                      │
+                      ▼
+Document.id ←──── Class.document_id
+
+back_populates
+                  SQLAlchemy
+                      │
+                 relationship
+                      │
+             ┌────────┴────────┐
+             ▼                 ▼
+    document.classes     class_obj.document
+
+
+Git Repository
+      │
+      ▼
+Repository
+      │
+      ▼
+Document
+      │
+      ├───────────────┐
+      │               │
+      ▼               ▼
+Structure          Content
+      │               │
+ ┌────┼────┐          ▼
+ ▼    ▼    ▼       Chunking
+Class Function     │
+Import             ▼
+                 Chunks
+                   │
+                   ▼
+               Embeddings
+                   │
+                   ▼
+              Vector Search
+
+Git Repository
+      ↓
+Repository
+      ↓
+Document
+      ├── Class
+      │     └── Function
+      ├── Function
+      └── Import
+      ↓
+    Chunk
+      ↓
+  Embedding
+
+
+                         Repository
+                              │
+                              │ 1:N
+                              ▼
+                         Document
+                              │
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+         1:N                 1:N                 1:N
+          │                   │                   │
+          ▼                   ▼                   ▼
+        Class              Function             Import
+          │                   ▲
+          │ 1:N               │
+          └───────────────────┘
+                  optional class_id
+
+
+                         Document
+                              │
+                              │ 1:N
+                              ▼
+                           Chunk
+                              │
+                              │ 1:1
+                              ▼
+                         Embedding
+                              │
+                              ▼
+                         pgvector
+
+7 Tables
 ################### ******* ###################

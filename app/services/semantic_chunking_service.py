@@ -1,5 +1,5 @@
 from uuid import uuid4
-from app.models import Document, Chunk
+from app.schemas import Document, Chunk
 
 
 class SemanticChunkingService:

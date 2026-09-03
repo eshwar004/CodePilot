@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.models import RepositoryRequest
+from Git.app.schemas import RepositoryRequest
 from app.services.repository_service import RepositoryService
 from git import Repo
 from app.exception import RepositoryAlreadyExistsError
