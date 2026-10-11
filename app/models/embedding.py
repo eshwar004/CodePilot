@@ -25,7 +25,7 @@ class Embedding(Base):
     )
 
     chunk_id: Mapped[UUID] = mapped_column(
-        ForeignKey("chunks.id"),
+        ForeignKey("chunks.id", ondelete="CASCADE"),
         nullable=False,
         unique=True
     )

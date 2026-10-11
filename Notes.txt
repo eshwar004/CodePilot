@@ -511,3 +511,154 @@ Document
 
 7 Tables
 ################### ******* ###################
+
+SQLAlchemy
+    ↓
+psycopg
+    ↓
+PostgreSQL
+
+
+Alembic
+
+migration
+
+################### ******* ###################
+
+flush(), commit()
+
+Function       → Pydantic schema
+FunctionModel  → SQLAlchemy model
+
+                 PostgreSQL
+                     │
+              SQLAlchemy ORM
+                     │
+                Alembic
+                     │
+               PostgreSQL
+                + pgvector
+                     │
+                     ▼
+              ┌──────────────┐
+              │ repositories │
+              └──────┬───────┘
+                     │
+                     ▼
+                documents
+                     │
+          ┌──────────┼──────────┐
+          ▼          ▼          ▼
+       classes   functions   imports
+                     │
+                     ▼
+                   chunks
+                     │
+                     ▼
+                embeddings
+
+ PostgreSQL connection
+ SQLAlchemy models
+ Relationships
+ Foreign keys
+ ON DELETE CASCADE
+ Alembic migrations
+ alembic check
+ Transaction commit
+ Transaction rollback
+ Vector dimension validation
+ Duplicate path protection
+ Document deletion
+ Re-indexing
+ Old dependency cleanup
+ New version persistence
+
+GitHub URL
+   ↓
+Clone repository
+   ↓
+Traverse source files
+   ↓
+Read files
+   ↓
+Parse AST metadata
+   ↓
+Chunk code
+   ↓
+Generate embeddings
+   ↓
+┌──────────────────────────────┐
+│ PostgreSQL + pgvector        │
+│                              │
+│ Repository                  │
+│   └── Documents             │
+│        ├── Classes           │
+│        ├── Functions         │
+│        ├── Imports           │
+│        └── Chunks            │
+│              └── Embeddings  │
+└──────────────────────────────┘
+################### ******* ###################
+
+
+
+def collect_process_threads(host_id):
+    conn = get_connection()
+    cur = conn.cursor()
+
+    for proc in psutil.process_iter(['pid']):
+        try:
+            thread_count = proc.num_threads()
+
+            cur.execute("""
+                INSERT INTO process_threads (
+                    host_id, collected_at, pid, thread_count
+                )
+                VALUES (%s, NOW(), %s, %s)
+            """, (
+                host_id,
+                proc.pid,
+                thread_count
+            ))
+
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+            continue
+        except Exception as e:
+            print("process_threads error:", e)
+            continue
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+
+
+
+################### ******* ###################
+
+Query Analyzer: 
+what retrieval strategy, retrieval depth, dependency expansion, and 
+context budget should we use, and when should we stop?
+
+Query categories:
+Symbol Lookup, Code Search, 
+Explanation, Debugging, 
+Architecture, Code Flow, 
+Comparison, Impact/Dependency
+
+Approaches:
+Rule based classification
+TF-IDF with Logistic Regression/SVM
+embedding based classification
+
+
+
+expected output for a specifc query
+{
+      "query_type": "DEBUGGING",
+      "complexity": "HIGH",
+      "retrieval_strategy": "HYBRID_DEPENDENCY",
+      "dependency_expansion": true,
+      "initial_k": 10,
+      "token_budget": 2700
+}

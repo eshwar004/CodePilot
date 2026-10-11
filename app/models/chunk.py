@@ -23,12 +23,12 @@ class Chunk(Base):
     )
 
     document_id: Mapped[UUID] = mapped_column(
-        ForeignKey("documents.id"),
+        ForeignKey("documents.id", ondelete="CASCADE"),
         nullable=False
     )
 
     function_id: Mapped[UUID | None] = mapped_column(
-        ForeignKey("functions.id"),
+        ForeignKey("functions.id", ondelete="CASCADE"),
         nullable=True
     )
 
@@ -44,6 +44,13 @@ class Chunk(Base):
     end_byte: Mapped[int] = mapped_column(
         nullable=False
     )
+
+
     embedding: Mapped["Embedding"] = relationship(
         back_populates="chunk"
     )
+    document: Mapped["Document"] = relationship(
+        back_populates="chunks"
+    )
+
+    function: Mapped["Function | None"] = relationship()

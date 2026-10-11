@@ -21,7 +21,7 @@ class Import(Base):
     )
 
     document_id: Mapped[UUID] = mapped_column(
-        ForeignKey("documents.id"),
+        ForeignKey("documents.id",ondelete="CASCADE"),
         nullable=False
     )
 

@@ -22,12 +22,12 @@ class Function(Base):
     )
 
     document_id: Mapped[UUID] = mapped_column(
-        ForeignKey("documents.id"),
+        ForeignKey("documents.id",ondelete="CASCADE"),
         nullable=False
     )
 
     class_id: Mapped[UUID | None] = mapped_column(
-        ForeignKey("classes.id"),
+        ForeignKey("classes.id",ondelete="CASCADE"),
         nullable=True
     )
 

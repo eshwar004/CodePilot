@@ -1,16 +1,9 @@
-# Virtual Environment
-# .venv/
+.venv/
 venv/
-
-# Environment Variables
-.env
-
-# Python Cache
 __pycache__/
 *.pyc
-
-# IDE
-# .vscode/
-
-# macOS
-# .DS_Store
+.env
+node_modules/
+.DS_Store
+dist/
+build/
