@@ -39,10 +39,10 @@ HTTP status codes (200, 201, 400, 404, 409, 500) and when to use each
 GitHub URL
       │
       ▼
-Clone Repository                    ✅ Phase 3
+Clone Repository                     Phase 3
       │
       ▼
-Read Files                          ✅ Phase 3
+Read Files                           Phase 3
       │
       ▼
 Documents
