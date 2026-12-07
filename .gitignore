@@ -1,16 +1,36 @@
-# Virtual Environment
-# .venv/
+# Python environments and local secrets
+.venv/
 venv/
+.env
+.env.*
+!.env.example
 
-# Environment Variables
- .env
-
-# Python Cache
+# Python generated files
 __pycache__/
 *.pyc
+*.pyo
 
-# IDE
-# .vscode/
+# Local repository clones and generated indexes
+repositories/
+*.db
+*.sqlite3
 
-# macOS
-# .DS_Store
+# IDE and operating system files
+.vscode/
+.DS_Store
+
+# Test, build, and evaluation outputs
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.log
+evaluation-results/
+evaluation_dataset.json
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+frontend/.env.local
+frontend/.env.*.local
