@@ -9,23 +9,12 @@ IGNORED_DIRECTORIES = {
 
 ALLOWED_EXTENSIONS = {
     ".py",
-    ".cpp",
-    ".c",
-    ".h",
-    ".hpp",
-    ".java",
-    ".js",
-    ".ts",
-    ".tsx",
-    ".jsx",
-    ".go",
-    ".rs",
 }
 
 SPECIAL_FILES = {
     "README.md",
-    "package.json",
     "requirements.txt",
     "pyproject.toml",
-    "pom.xml",
 }
+
+EMBEDDING_DIMENSION = 1536

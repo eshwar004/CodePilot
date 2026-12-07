@@ -1,9 +1,36 @@
+# Python environments and local secrets
 .venv/
 venv/
+.env
+.env.*
+!.env.example
+
+# Python generated files
 __pycache__/
 *.pyc
-.env
-node_modules/
+*.pyo
+
+# Local repository clones and generated indexes
+repositories/
+*.db
+*.sqlite3
+
+# IDE and operating system files
+.vscode/
 .DS_Store
-dist/
+
+# Test, build, and evaluation outputs
+.pytest_cache/
+.coverage
+htmlcov/
 build/
+dist/
+*.egg-info/
+*.log
+evaluation-results/
+evaluation_dataset.json
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+frontend/.env.local
+frontend/.env.*.local

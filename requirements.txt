@@ -20,7 +20,13 @@ pyasn1==0.6.4
 pyasn1_modules==0.4.2
 pycparser==3.0
 pydantic==2.13.4
+pydantic-settings==2.15.0
 pydantic_core==2.46.4
+SQLAlchemy==2.1.10
+alembic==1.20.1
+pgvector==0.5.1
+psycopg[binary]==3.3.9
+pytest>=8.0,<10.0
 python-dotenv==1.2.2
 requests==2.34.2
 smmap==5.0.3
@@ -36,5 +42,3 @@ urllib3==2.7.0
 uvicorn==0.52.0
 websockets==16.1.1
 openai==2.50.0
-pydantic-settings
-alembic

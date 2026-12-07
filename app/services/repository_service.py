@@ -1,289 +1,163 @@
-from urllib.parse import urlparse
+"""Safe GitHub cloning and bounded source-file discovery."""
+
+from __future__ import annotations
+
+import os
 from pathlib import Path
+import re
+from urllib.parse import unquote, urlparse
 
 from git import Repo
-from sqlalchemy import select, delete
-from sqlalchemy.orm import Session
 
-from app.exception import RepositoryAlreadyExistsError
-from app.core.constants import (
-    IGNORED_DIRECTORIES,
-    ALLOWED_EXTENSIONS,
-    SPECIAL_FILES,
-)
-from app.schemas import Function, Document, Import, Class, Chunk, EmbeddedChunk
+from app.core.config import settings
+from app.core.constants import ALLOWED_EXTENSIONS, IGNORED_DIRECTORIES, SPECIAL_FILES
+from app.schemas import Document
 
-from app.models.repository import Repository
-from app.models.document import Document as DocumentModel
-from app.models.class_model import Class as ClassModel
-from app.models.function import Function as FunctionModel
-from app.models.import_model import Import as ImportModel
-from app.models.chunk import Chunk as ChunkModel
-from app.models.embedding import Embedding as EmbeddingModel
+_GITHUB_COMPONENT = re.compile(r"^[A-Za-z0-9_.-]+$")
+_INVALID_BRANCH_CHARS = set(" ~^:?*[]\\")
+
+
+class RepositoryInputError(ValueError):
+    """Raised when a repository URL or branch is not supported."""
+
+
+class RepositoryLimitError(ValueError):
+    """Raised when a cloned repository exceeds configured safety limits."""
 
 
 class RepositoryService:
-
     @staticmethod
-    def clone(url: str):
-
-        base_path = Path("repositories")
-        base_path.mkdir(exist_ok=True)
-
-        parsed_url = urlparse(url)
-
-        original_path = parsed_url.path.lstrip("/")
-
-        parts = original_path.split("/")
-
-        owner = parts[0]
-        repo = parts[1]
-
-        destination_path = base_path / owner / repo
-
-        if destination_path.exists():
-            return destination_path
-
+    def normalize_github_url(url: str) -> tuple[str, str, str]:
+        """Validate and canonicalize a public GitHub HTTPS URL."""
         try:
-            Repo.clone_from(url, destination_path)
-            return destination_path
+            parsed = urlparse(url.strip())
+            decoded_path = unquote(parsed.path).strip("/")
+            parts = decoded_path.split("/")
+        except (TypeError, ValueError) as exc:
+            raise RepositoryInputError("A valid public GitHub repository URL is required.") from exc
 
-        except Exception as e:
-            raise e
-    
+        if (
+            parsed.scheme.lower() != "https"
+            or parsed.netloc.lower() != "github.com"
+            or parsed.query
+            or parsed.fragment
+            or len(parts) != 2
+        ):
+            raise RepositoryInputError("Use a public URL in the form https://github.com/owner/repository.")
+
+        owner, repo = parts
+        if repo.lower().endswith(".git"):
+            repo = repo[:-4]
+        if (
+            owner in {".", ".."}
+            or repo in {".", ".."}
+            or not owner
+            or not repo
+            or not _GITHUB_COMPONENT.fullmatch(owner)
+            or not _GITHUB_COMPONENT.fullmatch(repo)
+        ):
+            raise RepositoryInputError("The GitHub owner or repository name is invalid.")
+
+        owner, repo = owner.lower(), repo.lower()
+        return f"https://github.com/{owner}/{repo}", owner, repo
+
     @staticmethod
-    def traverse(path: Path, files: list[Path]) -> None:
+    def validate_branch(branch: str) -> str:
+        branch = branch.strip()
+        if (
+            not branch
+            or len(branch) > 255
+            or branch.startswith("-")
+            or branch.startswith("/")
+            or branch.endswith(("/", "."))
+            or ".." in branch
+            or "@{" in branch
+            or any(char in _INVALID_BRANCH_CHARS or ord(char) < 32 for char in branch)
+            or any(part.startswith(".") or part.endswith(".lock") for part in branch.split("/"))
+        ):
+            raise RepositoryInputError("The requested branch name is invalid.")
+        return branch
 
-        if(path.is_dir() and path.name in IGNORED_DIRECTORIES):
-            return
+    @staticmethod
+    def clone(url: str, branch: str, destination: Path, timeout_seconds: int) -> Repo:
+        """Clone one branch shallowly with GitPython and a process timeout."""
+        Repo.clone_from(
+            url,
+            destination,
+            env={
+                "GIT_CONFIG_NOSYSTEM": "1",
+                "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_TERMINAL_PROMPT": "0",
+            },
+            branch=branch,
+            depth=1,
+            single_branch=True,
+            kill_after_timeout=timeout_seconds,
+            allow_unsafe_protocols=False,
+            allow_unsafe_options=False,
+        )
+        return Repo(destination)
 
-        if(path.is_file()):
-            if(path.suffix in ALLOWED_EXTENSIONS or path.name in SPECIAL_FILES):
-                files.append(path)
-            return
+    @staticmethod
+    def get_repository_size(path: Path, maximum_bytes: int) -> int:
+        """Measure checked-out files, excluding Git metadata; stop at the limit."""
+        total = 0
+        for current, dirs, files in os.walk(path, followlinks=False):
+            dirs[:] = [name for name in dirs if name != ".git" and name not in IGNORED_DIRECTORIES]
+            for name in files:
+                file_path = Path(current) / name
+                if file_path.is_symlink():
+                    continue
+                try:
+                    total += file_path.stat().st_size
+                except OSError:
+                    continue
+                if total > maximum_bytes:
+                    raise RepositoryLimitError("Repository exceeds the configured size limit.")
+        return total
 
-        for child in path.iterdir():
-            RepositoryService.traverse(child, files)
-    @staticmethod 
+    @staticmethod
     def get_source_files(path: Path) -> list[Path]:
-        files=[]
-        RepositoryService.traverse(path, files)
+        """List tracked files while honoring Git ignore rules and configured filters."""
+        root = path.resolve(strict=True)
+        repo = Repo(root)
+        output = repo.git.ls_files("-co", "--exclude-standard", "-z")
+        relative_paths = sorted(part for part in output.split("\0") if part)
+        files: list[Path] = []
+        for relative in relative_paths:
+            candidate = root / relative
+            try:
+                resolved = candidate.resolve(strict=True)
+                resolved.relative_to(root)
+            except (OSError, ValueError):
+                continue
+            if candidate.is_symlink() or not resolved.is_file():
+                continue
+            if any(part in IGNORED_DIRECTORIES for part in Path(relative).parts):
+                continue
+            if resolved.suffix.lower() not in ALLOWED_EXTENSIONS and resolved.name not in SPECIAL_FILES:
+                continue
+            if resolved.stat().st_size > settings.max_file_size_mb * 1024 * 1024:
+                continue
+            files.append(resolved)
+            if len(files) > settings.max_files:
+                raise RepositoryLimitError("Repository exceeds the configured file-count limit.")
         return files
 
     @staticmethod
-    def read_file(files: list[Path])-> list[Document]:
-        documents = []
-        for file in files:
-            content = file.read_text(encoding="utf-8", errors="ignore")
+    def read_file(files: list[Path], root: Path) -> list[Document]:
+        documents: list[Document] = []
+        root = root.resolve(strict=True)
+        for file_path in files:
+            resolved = file_path.resolve(strict=True)
+            try:
+                relative_path = resolved.relative_to(root).as_posix()
+                data = resolved.read_bytes()
+            except (OSError, ValueError):
+                continue
+            if b"\0" in data:
+                continue
             documents.append(
-            Document(
-                path=file,
-                content=content,
+                Document(path=Path(relative_path), content=data.decode("utf-8", errors="replace"))
             )
-        )
         return documents
-    
-    @staticmethod
-    def create_repository(db: Session, name: str, git_url: str,) -> Repository:
-        repository = Repository( name=name, git_url=git_url,)
-
-        db.add(repository)
-        db.flush()
-
-        return repository
-
-    @staticmethod
-    def get_repository_by_url(db: Session, git_url: str,) -> Repository | None:
-        stmt = select(Repository).where(
-            Repository.git_url == git_url
-        )
-
-        return db.scalar(stmt)
-
-    @staticmethod
-    def save_document(db: Session,repository_id,document: Document,) -> DocumentModel:
-
-        db_document = DocumentModel(
-            repository_id=repository_id,
-            path=str(document.path),
-            content=document.content,
-        )
-
-        db.add(db_document)
-        db.flush()
-
-        return db_document
-    
-    @staticmethod
-    def save_document_metadata(db: Session,db_document: DocumentModel,document: Document,) -> None:
-
-        class_map = {}
-
-        for class_data in document.classes:
-
-            db_class = ClassModel(
-                document_id=db_document.id,
-                name=class_data.name,
-                start_byte=class_data.start_byte,
-                end_byte=class_data.end_byte,
-            )
-
-            db.add(db_class)
-
-            # Store class object
-            class_map[class_data.name] = db_class
-
-        # Make sure class UUIDs are generated
-        db.flush()
-
-        for function_data in document.functions:
-
-            db_class = class_map.get(function_data.class_name)
-
-            db_function = FunctionModel(
-                document_id=db_document.id,
-                class_id=db_class.id if db_class else None,
-                name=function_data.name,
-                start_byte=function_data.start_byte,
-                end_byte=function_data.end_byte,
-            )
-
-            db.add(db_function)
-
-        for import_data in document.imports:
-
-            db_import = ImportModel(
-                document_id=db_document.id,
-                module=import_data.module,
-                symbol=import_data.symbol,
-            )
-
-            db.add(db_import)
-
-        db.flush()
-    
-    @staticmethod
-    def save_chunk(db: Session,db_document: DocumentModel,chunk: Chunk,) -> ChunkModel:
-
-        stmt = select(FunctionModel).where(
-            FunctionModel.document_id == db_document.id,
-            FunctionModel.name == chunk.function_name,
-        )
-
-        if chunk.class_name is not None:
-            stmt = stmt.where(
-                FunctionModel.class_.has(
-                    name=chunk.class_name
-                )
-            )
-        else:
-            stmt = stmt.where(
-                FunctionModel.class_id.is_(None)
-            )
-
-        db_function = db.scalar(stmt)
-
-        db_chunk = ChunkModel(
-            document_id=db_document.id,
-            function_id=db_function.id if db_function else None,
-            code=chunk.code,
-            start_byte=chunk.start_byte,
-            end_byte=chunk.end_byte,
-        )
-
-        db.add(db_chunk)
-        db.flush()
-
-        return db_chunk
-    
-    @staticmethod
-    def save_embedding(db: Session,db_chunk: ChunkModel,embedded_chunk: EmbeddedChunk,) -> EmbeddingModel:
-
-        if len(embedded_chunk.embedding) != 1536:
-            raise ValueError(
-                f"Expected 1536-dimensional embedding, "
-                f"got {len(embedded_chunk.embedding)}"
-            )
-
-        if embedded_chunk.embedding_dimension != len(embedded_chunk.embedding):
-            raise ValueError(
-                "Embedding dimension metadata does not match "
-                "actual embedding length."
-            )
-
-        db_embedding = EmbeddingModel(
-            chunk_id=db_chunk.id,
-            embedding=embedded_chunk.embedding,
-            embedding_model=embedded_chunk.embedding_model,
-            embedding_dimension=embedded_chunk.embedding_dimension,
-        )
-
-        db.add(db_embedding)
-        db.flush()
-
-        return db_embedding
-
-
-    @staticmethod
-    def delete_document(
-        db: Session,
-        document_id,
-    ) -> None:
-        stmt = delete(DocumentModel).where(
-            DocumentModel.id == document_id
-        )
-
-        db.execute(stmt)
-
-
-    #reindexing
-    @staticmethod
-    def get_document_by_path(
-        db: Session,
-        repository_id,
-        path: str,
-    ) -> DocumentModel | None:
-
-        stmt = select(DocumentModel).where(
-            DocumentModel.repository_id == repository_id,
-            DocumentModel.path == path,
-        )
-
-        return db.scalar(stmt)
-    @staticmethod
-    def replace_document(
-        db: Session,
-        repository_id,
-        document: Document,
-    ) -> DocumentModel:
-
-        existing_document = RepositoryService.get_document_by_path(
-            db,
-            repository_id,
-            str(document.path),
-        )
-
-        if existing_document is not None:
-            RepositoryService.delete_document(
-                db,
-                existing_document.id,
-            )
-            db.flush()
-
-        return RepositoryService.save_document(
-            db,
-            repository_id,
-            document,
-        )
-    
-    @staticmethod
-    def get_documents_by_repository(
-        db: Session,
-        repository_id,
-    ) -> list[DocumentModel]:
-
-        stmt = select(DocumentModel).where(
-            DocumentModel.repository_id == repository_id
-        )
-
-        return list(db.scalars(stmt).all())

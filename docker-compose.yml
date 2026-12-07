@@ -1,0 +1,79 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codepilot}
+      POSTGRES_USER: ${POSTGRES_USER:-codepilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-codepilot-local-only}
+    volumes:
+      - codepilot-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-codepilot} -d ${POSTGRES_DB:-codepilot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-codepilot}:${POSTGRES_PASSWORD:-codepilot-local-only}@db:5432/${POSTGRES_DB:-codepilot}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4o-mini}
+      SQL_ECHO: ${SQL_ECHO:-false}
+      REPOSITORY_STORAGE_PATH: /app/repositories
+      MAX_REPOSITORY_SIZE_MB: ${MAX_REPOSITORY_SIZE_MB:-500}
+      MAX_FILES: ${MAX_FILES:-5000}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-2}
+      CLONE_TIMEOUT_SECONDS: ${CLONE_TIMEOUT_SECONDS:-180}
+      PARSER_FILE_TIMEOUT_SECONDS: ${PARSER_FILE_TIMEOUT_SECONDS:-30}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-64}
+      DEFAULT_TOKEN_BUDGET: ${DEFAULT_TOKEN_BUDGET:-6000}
+      MAX_RETRIEVAL_ITERATIONS: ${MAX_RETRIEVAL_ITERATIONS:-3}
+      CONVERSATION_SLIDING_WINDOW_TURNS: ${CONVERSATION_SLIDING_WINDOW_TURNS:-4}
+      CONVERSATION_QUERY_REWRITE_INPUT_TOKEN_LIMIT: ${CONVERSATION_QUERY_REWRITE_INPUT_TOKEN_LIMIT:-4000}
+      CONVERSATION_MEMORY_TOP_K: ${CONVERSATION_MEMORY_TOP_K:-3}
+      CONVERSATION_MEMORY_MIN_SIMILARITY: ${CONVERSATION_MEMORY_MIN_SIMILARITY:-0.45}
+      CONVERSATION_MEMORY_MAX_CHARS: ${CONVERSATION_MEMORY_MAX_CHARS:-4000}
+      CONVERSATION_SUMMARY_MIN_UNSUMMARIZED_TURNS: ${CONVERSATION_SUMMARY_MIN_UNSUMMARIZED_TURNS:-4}
+      CONVERSATION_SUMMARY_TRIGGER_TOKENS: ${CONVERSATION_SUMMARY_TRIGGER_TOKENS:-2400}
+      CONVERSATION_SUMMARY_INPUT_TOKEN_LIMIT: ${CONVERSATION_SUMMARY_INPUT_TOKEN_LIMIT:-12000}
+      RRF_K: ${RRF_K:-60}
+      EXPERIMENT1_TOP_K: ${EXPERIMENT1_TOP_K:-8}
+      EXPERIMENT2_CANDIDATE_LIMIT: ${EXPERIMENT2_CANDIDATE_LIMIT:-20}
+      EVALUATION_OUTPUT_TOKEN_LIMIT: ${EVALUATION_OUTPUT_TOKEN_LIMIT:-1200}
+      EVALUATION_CHAT_TEMPERATURE: ${EVALUATION_CHAT_TEMPERATURE:-0.1}
+      LLM_PRICING_CONFIG_ID: ${LLM_PRICING_CONFIG_ID:-openai-standard-2026-12-06}
+      CHAT_PRICING_MODEL: ${CHAT_PRICING_MODEL:-gpt-4o-mini}
+      CHAT_INPUT_COST_PER_MILLION_TOKENS: ${CHAT_INPUT_COST_PER_MILLION_TOKENS:-0.15}
+      CHAT_OUTPUT_COST_PER_MILLION_TOKENS: ${CHAT_OUTPUT_COST_PER_MILLION_TOKENS:-0.60}
+      CHAT_CACHED_INPUT_COST_PER_MILLION_TOKENS: ${CHAT_CACHED_INPUT_COST_PER_MILLION_TOKENS:-0.075}
+      EMBEDDING_PRICING_MODEL: ${EMBEDDING_PRICING_MODEL:-text-embedding-3-small}
+      EMBEDDING_COST_PER_MILLION_TOKENS: ${EMBEDDING_COST_PER_MILLION_TOKENS:-0.02}
+    volumes:
+      - codepilot-repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${CODEPILOT_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  codepilot-postgres:
+  codepilot-repositories:
