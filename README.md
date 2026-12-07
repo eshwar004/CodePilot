@@ -377,12 +377,12 @@ These paths compare design configurations, not isolated single factors. Use the 
 #### Conversation-token illustrations
 
 <p align="center">
-  <img src="docs/assets/tokens-per-turn.png" alt="Conceptual input tokens per conversation turn for full history, sliding window, and adaptive context" width="850" />
+  <img src="./docs/assets/tokens-per-turn.png" alt="Conceptual input tokens per conversation turn for full history, sliding window, and adaptive context" width="850" />
 </p>
 <p align="center"><em>Input tokens per turn</em></p>
 
 <p align="center">
-  <img src="docs/assets/cumulative-token-consumption.png" alt="Conceptual cumulative input token consumption for full history, sliding window, and adaptive context" width="850" />
+  <img src="./docs/assets/cumulative-token-consumption.png" alt="Conceptual cumulative input token consumption for full history, sliding window, and adaptive context" width="850" />
 </p>
 <p align="center"><em>Cumulative input token consumption</em></p>
 
