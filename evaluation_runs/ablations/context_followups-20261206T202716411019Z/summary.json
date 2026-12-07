@@ -1,0 +1,1104 @@
+{
+  "runs": 21,
+  "study_replicates": 3,
+  "status_counts": {
+    "fixed_window": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "full": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "no_dedup": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "no_evidence_reuse": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "no_memory": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "no_rewrite": {
+      "experiment_3": {
+        "completed": 30
+      }
+    },
+    "no_summary": {
+      "experiment_3": {
+        "completed": 30
+      }
+    }
+  },
+  "stage_status_counts": {
+    "fixed_window": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "disabled_by_ablation": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 7,
+          "unchanged": 5
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "full": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 6,
+          "unchanged": 6
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "no_dedup": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 5,
+          "unchanged": 7
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "no_evidence_reuse": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "disabled_by_ablation": 18,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 6,
+          "unchanged": 6
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "no_memory": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "disabled_by_ablation": 30
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 4,
+          "unchanged": 8
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "no_rewrite": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "disabled_by_ablation": 30
+        },
+        "summary_status": {
+          "not_needed": 9,
+          "skipped_standalone_question": 18,
+          "updated": 3
+        }
+      }
+    },
+    "no_summary": {
+      "experiment_3": {
+        "context_allocation_status": {
+          "applied": 30
+        },
+        "evidence_reuse_status": {
+          "hit": 3,
+          "miss": 15,
+          "skipped_context_dependent": 12
+        },
+        "memory_status": {
+          "no_older_memories": 27,
+          "retrieved": 3
+        },
+        "rewrite_status": {
+          "not_needed": 18,
+          "rewritten": 4,
+          "unchanged": 8
+        },
+        "summary_status": {
+          "disabled_by_ablation": 30
+        }
+      }
+    }
+  },
+  "groups": {
+    "fixed_window": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 12.760884867263181,
+          "median": 12.72502100255224,
+          "stdev": 3.3728351473831406,
+          "min": 6.711249996442348,
+          "max": 21.161541997571476
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.0008483176666666665,
+          "median": 0.000817185,
+          "stdev": 0.0002133199400557817,
+          "min": 0.00047074,
+          "max": 0.00146959
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4020.083235100901,
+          "median": 3813.429731500946,
+          "stdev": 686.0994138232503,
+          "min": 3067.226543003926,
+          "max": 5910.604377000709
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4375.7,
+          "median": 4356.0,
+          "stdev": 306.02728636512137,
+          "min": 3794.0,
+          "max": 5084.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 229.23333333333332,
+          "median": 221.0,
+          "stdev": 50.25773801003242,
+          "min": 164.0,
+          "max": 347.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.831258332259798,
+          "median": 3.736334001587238,
+          "stdev": 2.002694657074072,
+          "min": 0.0,
+          "max": 8.525290999386925
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 472.22535576681065,
+          "median": 471.3609165009984,
+          "stdev": 253.8292022332815,
+          "min": 0.0,
+          "max": 1539.5103760019992
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5617.738241433835,
+          "median": 4937.052440000116,
+          "stdev": 2655.4405329504007,
+          "min": 3562.2149179980624,
+          "max": 13771.768547005195
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4604.933333333333,
+          "median": 4597.5,
+          "stdev": 316.18730081298696,
+          "min": 4027.0,
+          "max": 5284.0
+        }
+      }
+    },
+    "full": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 12.964715300283084,
+          "median": 12.407416503265267,
+          "stdev": 3.337719188592298,
+          "min": 7.8010409997659735,
+          "max": 22.39887500036275
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.0008538033333333334,
+          "median": 0.0008157150000000001,
+          "stdev": 0.00022850385668417116,
+          "min": 0.00051698,
+          "max": 0.00153346
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4233.9137212664355,
+          "median": 4191.2654394946,
+          "stdev": 687.3351011990579,
+          "min": 3213.713167999231,
+          "max": 5600.097126000037
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4335.766666666666,
+          "median": 4371.0,
+          "stdev": 281.9828416562003,
+          "min": 3808.0,
+          "max": 4898.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 237.8,
+          "median": 231.0,
+          "stdev": 48.105057444349214,
+          "min": 172.0,
+          "max": 323.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.710055666063757,
+          "median": 3.743270499398932,
+          "stdev": 2.017377469263439,
+          "min": 0.0,
+          "max": 8.844166004564613
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 437.4722890664998,
+          "median": 471.0248954979761,
+          "stdev": 163.27751112508778,
+          "min": 0.0,
+          "max": 783.293667001999
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5923.767447133044,
+          "median": 5229.674835496553,
+          "stdev": 2794.4078648997024,
+          "min": 3666.0912509978516,
+          "max": 14048.394880999695
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4573.566666666667,
+          "median": 4618.0,
+          "stdev": 292.58711444667193,
+          "min": 4106.0,
+          "max": 5086.0
+        }
+      }
+    },
+    "no_dedup": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 13.586029099193789,
+          "median": 13.79287499730708,
+          "stdev": 3.069675589245985,
+          "min": 9.26637499651406,
+          "max": 20.588833001966123
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.000845147,
+          "median": 0.0008190750000000001,
+          "stdev": 0.00022720269770056385,
+          "min": 0.00049308,
+          "max": 0.00155473
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4001.2867713669643,
+          "median": 3953.7742105021607,
+          "stdev": 584.336099961594,
+          "min": 3073.9972939991276,
+          "max": 5443.549002004147
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4302.6,
+          "median": 4332.0,
+          "stdev": 308.2862082657876,
+          "min": 3540.0,
+          "max": 4709.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 228.03333333333333,
+          "median": 231.0,
+          "stdev": 44.6584612466612,
+          "min": 153.0,
+          "max": 332.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.9604957669022647,
+          "median": 3.6536250008794013,
+          "stdev": 2.171399664276064,
+          "min": 0.0,
+          "max": 9.099625000089873
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 454.03212376744096,
+          "median": 472.8212509980949,
+          "stdev": 169.74182875476487,
+          "min": 0.0,
+          "max": 753.5386259987717
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5653.694087267407,
+          "median": 4809.384648502601,
+          "stdev": 2846.002579130609,
+          "min": 3654.242960001284,
+          "max": 14098.460838999017
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4530.633333333333,
+          "median": 4538.0,
+          "stdev": 322.3183779768215,
+          "min": 3765.0,
+          "max": 4944.0
+        }
+      }
+    },
+    "no_evidence_reuse": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 13.923472232515147,
+          "median": 14.083624995691935,
+          "stdev": 3.5645329877521705,
+          "min": 7.351499996730126,
+          "max": 21.625207999022678
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.0008484743333333333,
+          "median": 0.0008250099999999999,
+          "stdev": 0.00023759442058762198,
+          "min": 0.000495,
+          "max": 0.00152989
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4049.356432566128,
+          "median": 3977.178751501924,
+          "stdev": 637.1574097629184,
+          "min": 2914.2190019992995,
+          "max": 5192.381918997853
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4351.733333333334,
+          "median": 4425.5,
+          "stdev": 266.520094776248,
+          "min": 3751.0,
+          "max": 4663.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 220.93333333333334,
+          "median": 220.5,
+          "stdev": 46.275735306539644,
+          "min": 151.0,
+          "max": 316.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 4.206067965424154,
+          "median": 4.070229006174486,
+          "stdev": 1.3698887853985195,
+          "min": 2.0111239937250502,
+          "max": 7.47166699875379
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 496.7424655338012,
+          "median": 464.7977919994446,
+          "stdev": 83.02184789422506,
+          "min": 406.8710840001586,
+          "max": 703.2894579970161
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5812.487245733064,
+          "median": 5013.207064996095,
+          "stdev": 2962.7866634741436,
+          "min": 3606.5032100013923,
+          "max": 15729.280380997807
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4572.666666666667,
+          "median": 4642.0,
+          "stdev": 280.82002253662625,
+          "min": 3968.0,
+          "max": 4979.0
+        }
+      }
+    },
+    "no_memory": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 13.18270550109446,
+          "median": 12.201562003610888,
+          "stdev": 3.784596744153011,
+          "min": 7.555875003163237,
+          "max": 23.974125004315283
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.0008456723333333334,
+          "median": 0.00081708,
+          "stdev": 0.00020605309178048953,
+          "min": 0.00049246,
+          "max": 0.00144857
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4216.370074200192,
+          "median": 4144.64754299479,
+          "stdev": 636.7918447314883,
+          "min": 3196.3503759980085,
+          "max": 5716.6327530067065
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4371.133333333333,
+          "median": 4371.5,
+          "stdev": 249.61359563620886,
+          "min": 3915.0,
+          "max": 4845.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 233.06666666666666,
+          "median": 226.5,
+          "stdev": 50.98406332025409,
+          "min": 159.0,
+          "max": 350.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.860483366831128,
+          "median": 3.7068745004944503,
+          "stdev": 2.0696206793221035,
+          "min": 0.0,
+          "max": 8.199958007025998
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 443.75566683253663,
+          "median": 471.62904200013145,
+          "stdev": 163.91086227971493,
+          "min": 0.0,
+          "max": 702.5326669972856
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5815.058851265591,
+          "median": 5041.861001998768,
+          "stdev": 2627.863217027508,
+          "min": 3717.4782099973527,
+          "max": 13685.905881000508
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4604.2,
+          "median": 4618.0,
+          "stdev": 264.0863756294585,
+          "min": 4152.0,
+          "max": 5048.0
+        }
+      }
+    },
+    "no_rewrite": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 12.535487633188799,
+          "median": 12.503875001129927,
+          "stdev": 3.2693240736729097,
+          "min": 6.291792000411078,
+          "max": 20.962709000741597
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.00080026,
+          "median": 0.000787495,
+          "stdev": 0.00016079228339693422,
+          "min": 0.00047693999999999997,
+          "max": 0.00126867
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 3953.000168466921,
+          "median": 3736.063522504992,
+          "stdev": 784.69130470636,
+          "min": 2606.0450009972556,
+          "max": 5750.992253000732
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4348.1,
+          "median": 4432.5,
+          "stdev": 264.7549745551991,
+          "min": 3784.0,
+          "max": 4682.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 225.9,
+          "median": 216.5,
+          "stdev": 56.688714439715305,
+          "min": 150.0,
+          "max": 347.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.889213966370638,
+          "median": 3.693145994475344,
+          "stdev": 2.08534186037622,
+          "min": 0.0,
+          "max": 8.528209007636178
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 439.2265154002719,
+          "median": 474.65756249948754,
+          "stdev": 159.03815376352958,
+          "min": 0.0,
+          "max": 709.5161670004018
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5121.522925933095,
+          "median": 4234.769919003156,
+          "stdev": 2454.853165575183,
+          "min": 3067.925543000456,
+          "max": 12919.489548003185
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4574.0,
+          "median": 4642.5,
+          "stdev": 279.6909624617117,
+          "min": 4057.0,
+          "max": 4924.0
+        }
+      }
+    },
+    "no_summary": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n": 30,
+          "mean": 14.719691533052051,
+          "median": 14.825458001723746,
+          "stdev": 5.3050484739865995,
+          "min": 8.45333300094353,
+          "max": 35.72245800023666
+        },
+        "estimated_api_cost_usd": {
+          "n": 30,
+          "mean": 0.0008066523333333333,
+          "median": 0.000822045,
+          "stdev": 0.00011484407623422268,
+          "min": 0.00049548,
+          "max": 0.00096911
+        },
+        "generation_ms": {
+          "n": 30,
+          "mean": 4305.735276932925,
+          "median": 4110.238209999807,
+          "stdev": 842.368093871152,
+          "min": 3170.324293001613,
+          "max": 6262.60917000036
+        },
+        "input_tokens": {
+          "n": 30,
+          "mean": 4387.866666666667,
+          "median": 4406.0,
+          "stdev": 257.44644348751024,
+          "min": 3924.0,
+          "max": 5092.0
+        },
+        "output_tokens": {
+          "n": 30,
+          "mean": 237.5,
+          "median": 236.5,
+          "stdev": 52.08861812268621,
+          "min": 153.0,
+          "max": 344.0
+        },
+        "ranking_ms": {
+          "n": 30,
+          "mean": 3.9598818987239306,
+          "median": 3.907083497324493,
+          "stdev": 1.9348223458540599,
+          "min": 0.0,
+          "max": 8.529708000423852
+        },
+        "retrieval_ms": {
+          "n": 30,
+          "mean": 454.3802348331762,
+          "median": 473.4885414982273,
+          "stdev": 164.1478619247193,
+          "min": 0.0,
+          "max": 644.5997920018272
+        },
+        "server_turn_ms": {
+          "n": 30,
+          "mean": 5271.2536343324855,
+          "median": 4937.537960995542,
+          "stdev": 955.5056315532967,
+          "min": 4158.054167994123,
+          "max": 7823.257211995951
+        },
+        "total_tokens": {
+          "n": 30,
+          "mean": 4625.366666666667,
+          "median": 4636.0,
+          "stdev": 272.68808546400226,
+          "min": 4096.0,
+          "max": 5294.0
+        }
+      }
+    }
+  },
+  "paired_differences_vs_full": {
+    "fixed_window": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -0.20383043301990256,
+          "median_difference_vs_full": 0.45608350410475396,
+          "stdev_difference": 3.3722503967692017
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -5.485666666666669e-06,
+          "median_difference_vs_full": -2.5800000000000736e-06,
+          "stdev_difference": 5.457349152405805e-05
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -213.83048616553424,
+          "median_difference_vs_full": -206.87585449559265,
+          "stdev_difference": 753.4159533873367
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 39.93333333333333,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 170.435736363842
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -8.566666666666666,
+          "median_difference_vs_full": -7.5,
+          "stdev_difference": 39.90910649976012
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.12120266619604081,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 1.3132868697633067
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 34.75306670031083,
+          "median_difference_vs_full": 1.334271004452603,
+          "stdev_difference": 210.63016918943435
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -306.0292056992087,
+          "median_difference_vs_full": -230.53956250441843,
+          "stdev_difference": 995.4227151340978
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 31.366666666666667,
+          "median_difference_vs_full": 3.5,
+          "stdev_difference": 172.1351680858796
+        }
+      }
+    },
+    "no_dedup": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.6213137989107054,
+          "median_difference_vs_full": 0.7233749965962488,
+          "stdev_difference": 2.913505760385086
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -8.65633333333332e-06,
+          "median_difference_vs_full": -7.85500000000008e-06,
+          "stdev_difference": 4.6327466083071706e-05
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -232.626949899471,
+          "median_difference_vs_full": -235.3263334989606,
+          "stdev_difference": 541.2868835859696
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -33.166666666666664,
+          "median_difference_vs_full": -15.0,
+          "stdev_difference": 229.0436012299139
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -9.766666666666667,
+          "median_difference_vs_full": -5.5,
+          "stdev_difference": 31.577691092172078
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.2504401008385078,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 1.7174826583296579
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 16.559834700941185,
+          "median_difference_vs_full": 15.079479500855086,
+          "stdev_difference": 104.15974782263515
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -270.07335986563703,
+          "median_difference_vs_full": -211.9877914992685,
+          "stdev_difference": 763.8402700021073
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -42.93333333333333,
+          "median_difference_vs_full": -25.5,
+          "stdev_difference": 224.96144241783443
+        }
+      }
+    },
+    "no_evidence_reuse": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.9587569322320633,
+          "median_difference_vs_full": 0.709479001670843,
+          "stdev_difference": 3.7553485161494637
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -5.329000000000021e-06,
+          "median_difference_vs_full": -4.919999999999946e-06,
+          "stdev_difference": 4.448993705283831e-05
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -184.55728870030725,
+          "median_difference_vs_full": -182.68091599748004,
+          "stdev_difference": 632.3341434843925
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 15.966666666666667,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 156.27991759557003
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -16.866666666666667,
+          "median_difference_vs_full": -17.5,
+          "stdev_difference": 32.74218341394849
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.496012299360397,
+          "median_difference_vs_full": 0.3197490004822612,
+          "stdev_difference": 2.0368721916569226
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 59.270176467301404,
+          "median_difference_vs_full": 11.73697850026656,
+          "stdev_difference": 167.34118946061076
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -111.28020139998019,
+          "median_difference_vs_full": 71.40116700247745,
+          "stdev_difference": 932.8962382795528
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -0.9,
+          "median_difference_vs_full": -7.5,
+          "stdev_difference": 159.57537403998148
+        }
+      }
+    },
+    "no_memory": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.21799020081137618,
+          "median_difference_vs_full": 0.17314500655629672,
+          "stdev_difference": 3.1955967822682467
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -8.13099999999998e-06,
+          "median_difference_vs_full": -3.1500000000002663e-07,
+          "stdev_difference": 5.3141572942730875e-05
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -17.543647066243768,
+          "median_difference_vs_full": 72.73781349431374,
+          "stdev_difference": 654.3269026858393
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 35.36666666666667,
+          "median_difference_vs_full": 2.0,
+          "stdev_difference": 107.69032336810228
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -4.733333333333333,
+          "median_difference_vs_full": -1.0,
+          "stdev_difference": 33.02030026945633
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.1504277007673712,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 1.2956060881893041
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 6.283377766036817,
+          "median_difference_vs_full": 0.0,
+          "stdev_difference": 99.42405029342767
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -108.70859586745307,
+          "median_difference_vs_full": 67.04716649983311,
+          "stdev_difference": 770.9624314628529
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 30.633333333333333,
+          "median_difference_vs_full": 5.0,
+          "stdev_difference": 111.5732273328654
+        }
+      }
+    },
+    "no_rewrite": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -0.4292276670942859,
+          "median_difference_vs_full": -0.016896003216970712,
+          "stdev_difference": 3.330956000019582
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -5.3543333333333326e-05,
+          "median_difference_vs_full": -2.216499999999999e-05,
+          "stdev_difference": 8.983137583860925e-05
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -280.9135527995143,
+          "median_difference_vs_full": -350.1956885047548,
+          "stdev_difference": 587.039900748661
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 12.333333333333334,
+          "median_difference_vs_full": -8.0,
+          "stdev_difference": 149.95248289520512
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -11.9,
+          "median_difference_vs_full": -17.5,
+          "stdev_difference": 29.591879128315384
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.17915830030688085,
+          "median_difference_vs_full": 0.01099899600376375,
+          "stdev_difference": 1.0668367819234685
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 1.7542263337721427,
+          "median_difference_vs_full": 10.778748997836374,
+          "stdev_difference": 92.47036545544874
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -802.2445211999487,
+          "median_difference_vs_full": -809.969750498567,
+          "stdev_difference": 1038.5591655262317
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.43333333333333335,
+          "median_difference_vs_full": -18.0,
+          "stdev_difference": 149.42826287930419
+        }
+      }
+    },
+    "no_summary": {
+      "experiment_3": {
+        "context_selection_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 1.7549762327689677,
+          "median_difference_vs_full": 1.4562079995812383,
+          "stdev_difference": 5.13892428265851
+        },
+        "estimated_api_cost_usd": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -4.7151000000000023e-05,
+          "median_difference_vs_full": -4.590000000000063e-06,
+          "stdev_difference": 0.00016428127203167386
+        },
+        "generation_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 71.82155566648969,
+          "median_difference_vs_full": 52.23812549957074,
+          "stdev_difference": 735.3552460511086
+        },
+        "input_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 52.1,
+          "median_difference_vs_full": 4.0,
+          "stdev_difference": 235.3430877793466
+        },
+        "output_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -0.3,
+          "median_difference_vs_full": -4.0,
+          "stdev_difference": 35.51993126740787
+        },
+        "ranking_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 0.24982623266017376,
+          "median_difference_vs_full": 0.10343749454477802,
+          "stdev_difference": 1.4260043883555076
+        },
+        "retrieval_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 16.907945766676374,
+          "median_difference_vs_full": 15.87449999715318,
+          "stdev_difference": 93.4447982782942
+        },
+        "server_turn_ms": {
+          "n_paired": 30,
+          "mean_difference_vs_full": -652.5138128005589,
+          "median_difference_vs_full": 38.52998000002117,
+          "stdev_difference": 2285.748339208567
+        },
+        "total_tokens": {
+          "n_paired": 30,
+          "mean_difference_vs_full": 51.8,
+          "median_difference_vs_full": 26.0,
+          "stdev_difference": 232.66957479327365
+        }
+      }
+    }
+  },
+  "interpretation": "Descriptive and paired differences only; this report does not claim significance or causal effects. Quality metrics are scored only where independent expected-file labels were supplied."
+}

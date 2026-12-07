@@ -1,0 +1,20 @@
+{
+  "title": "CodePilot conversational context demo",
+  "repository_id": "5b19d301-fdfb-4687-8a9b-a3914207a1c0",
+  "mode": "normal",
+  "approach": "experiment_3",
+  "token_budget": 6000,
+  "turns": [
+    {"question": "How does this repository parse source files?"},
+    {"question": "How does that process create semantic chunks?"},
+    {"question": "Which service is responsible for chunking?"},
+    {"question": "What metadata does it preserve for each chunk?"},
+    {"question": "How are embeddings generated after parsing?"},
+    {"question": "Where does the indexing flow store those embeddings?"},
+    {"question": "How does the system retrieve relevant chunks for a query?"},
+    {"question": "How are the retrieved candidates ranked?"},
+    {"question": "Can you connect that ranking step back to the parsing and indexing steps we discussed?"},
+    {"question": "How does the system retrieve relevant chunks for a query?"}
+  ],
+  "human_labels": {}
+}

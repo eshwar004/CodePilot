@@ -1,0 +1,208 @@
+{
+  "study_id": "20261206T202716411019Z",
+  "created_at_utc": "2026-12-06T20:27:16.411189+00:00",
+  "scenario": {
+    "title": "CodePilot conversational context demo",
+    "repository_id": "5b19d301-fdfb-4687-8a9b-a3914207a1c0",
+    "mode": "normal",
+    "approach": "experiment_3",
+    "token_budget": 6000,
+    "turns": [
+      {
+        "question": "How does this repository parse source files?"
+      },
+      {
+        "question": "How does that process create semantic chunks?"
+      },
+      {
+        "question": "Which service is responsible for chunking?"
+      },
+      {
+        "question": "What metadata does it preserve for each chunk?"
+      },
+      {
+        "question": "How are embeddings generated after parsing?"
+      },
+      {
+        "question": "Where does the indexing flow store those embeddings?"
+      },
+      {
+        "question": "How does the system retrieve relevant chunks for a query?"
+      },
+      {
+        "question": "How are the retrieved candidates ranked?"
+      },
+      {
+        "question": "Can you connect that ranking step back to the parsing and indexing steps we discussed?"
+      },
+      {
+        "question": "How does the system retrieve relevant chunks for a query?"
+      }
+    ],
+    "human_labels": {}
+  },
+  "seed": 42,
+  "conditions": [
+    "full",
+    "no_rewrite",
+    "no_memory",
+    "no_summary",
+    "no_dedup",
+    "fixed_window",
+    "no_evidence_reuse"
+  ],
+  "replicates": 3,
+  "order_randomization": "conditions shuffled independently within each replicate using the recorded seed",
+  "runs": [
+    {
+      "replicate": 1,
+      "ablation_preset": "no_rewrite",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-no_rewrite"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "no_summary",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-no_summary"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "no_dedup",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-no_dedup"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "no_memory",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-no_memory"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "no_evidence_reuse",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-no_evidence_reuse"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "full",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-full"
+    },
+    {
+      "replicate": 1,
+      "ablation_preset": "fixed_window",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep1-fixed_window"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "no_summary",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-no_summary"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "no_evidence_reuse",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-no_evidence_reuse"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "no_memory",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-no_memory"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "no_dedup",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-no_dedup"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "full",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-full"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "fixed_window",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-fixed_window"
+    },
+    {
+      "replicate": 2,
+      "ablation_preset": "no_rewrite",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep2-no_rewrite"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "no_summary",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-no_summary"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "no_memory",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-no_memory"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "no_dedup",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-no_dedup"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "no_rewrite",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-no_rewrite"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "fixed_window",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-fixed_window"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "no_evidence_reuse",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-no_evidence_reuse"
+    },
+    {
+      "replicate": 3,
+      "ablation_preset": "full",
+      "status": "completed",
+      "exit_code": 0,
+      "artifact_directory": "evaluation_runs/ablations/context_followups-20261206T202716411019Z/runs/context_followups-20261206T202716411019Z-rep3-full"
+    }
+  ],
+  "interpretation": "Descriptive ablation results only; quality requires independent human labels and this runner makes no significance or causal claim.",
+  "completed_at_utc": "2026-12-06T20:48:38.843472+00:00",
+  "status": "completed"
+}

@@ -1,41 +1,23 @@
-from fastapi import FastAPI, Depends
-from sqlalchemy.orm import Session
+"""FastAPI application entry point."""
 
-from app.schemas import RepositoryRequest
-from app.database.session import SessionLocal
+from fastapi import FastAPI
 
-from app.services.indexing_service import IndexingService
+from app.api.routes.queries import router as queries_router
+from app.api.routes.conversations import router as conversations_router
+from app.api.routes.repositories import legacy_router, router as repositories_router
 
-app = FastAPI()
-
-
-def get_db():
-    db = SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
+app = FastAPI(title="CodePilot AI")
+app.include_router(repositories_router)
+app.include_router(queries_router)
+app.include_router(conversations_router)
+app.include_router(legacy_router)
 
 
 @app.get("/")
-def home():
-    return {"message": "Hello, World!"}
+def home() -> dict[str, str]:
+    return {"message": "CodePilot AI is running."}
 
 
-@app.post("/index_repo")
-def index_repo(request: RepositoryRequest,db: Session = Depends(get_db),):
-
-    indexing_service = IndexingService()
-
-    try:
-        result = indexing_service.index_repository(
-            db,
-            request.url,
-        )
-
-        return result
-
-    except Exception:
-        db.rollback()
-        raise
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
